@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Rodilla Activa: ejercicios, rutinas y seguimiento personal para volver a moverte con confianza.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Rodilla Activa</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="Rodilla Activa, inicio">
+      <span class="brand-mark">R</span>
+      <span><strong>Rodilla Activa</strong><small>Muévete mejor. Juega más fuerte.</small></span>
+    </a>
+    <button id="installBtn" class="install-btn" hidden>Instalar</button>
+  </header>
+
+  <main id="app" class="main">
+    <section id="home" class="page active">
+      <div class="welcome">
+        <p class="eyebrow">TU ESPACIO DE ENTRENAMIENTO</p>
+        <h1>Cuida tu rodilla.<br><span>Gana confianza.</span></h1>
+        <p class="muted">Un registro sencillo para acompañar tu trabajo de fuerza, movilidad y preparación para el tenis.</p>
+      </div>
+      <div class="notice">
+        <strong>Antes de empezar</strong>
+        <p>Esta herramienta no diagnostica ni sustituye la valoración de un médico o fisioterapeuta. Con una lesión meniscal, adapta cualquier ejercicio a las indicaciones clínicas. No entrenes sobre una rodilla bloqueada, muy hinchada o que falla.</p>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">HOY</p><h2>Tu resumen</h2></div><span id="todayDate" class="date-pill"></span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Dolor registrado</span><strong id="homePain">—</strong><small>Último registro / 10</small></article>
+        <article class="stat-card"><span class="stat-label">Sesiones anotadas</span><strong id="homeSessions">0</strong><small>En los últimos 7 días</small></article>
+      </div>
+      <div class="card">
+        <div class="card-title-row"><div><p class="eyebrow">SIGUIENTE PASO</p><h3>Registra cómo está tu rodilla</h3></div><span class="icon-bubble">＋</span></div>
+        <p class="muted">Anota dolor, inflamación y actividad. Con el tiempo podrás detectar tendencias y entender mejor cómo responde a las cargas.</p>
+        <button class="primary-btn" data-page="diary">Abrir diario</button>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">ACCESO RÁPIDO</p><h2>Explora Rodilla Activa</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-page="exercises"><span>◎</span><strong>Ejercicios</strong><small>Biblioteca y técnica</small></button>
+        <button class="quick-card" data-page="routines"><span>▤</span><strong>Rutinas</strong><small>Sesiones orientativas</small></button>
+        <button class="quick-card" data-page="progress"><span>↗</span><strong>Evolución</strong><small>Historial y tendencias</small></button>
+        <button class="quick-card" data-page="tennis"><span>⌁</span><strong>Modo tenis</strong><small>Vuelta progresiva</small></button>
+      </div>
+    </section>
+
+    <section id="exercises" class="page">
+      <p class="eyebrow">BIBLIOTECA</p><h1>Ejercicios</h1>
+      <p class="muted">Consulta la finalidad y los puntos técnicos. La selección no implica que todos los ejercicios sean adecuados para tu lesión.</p>
+      <div class="filter-row">
+        <button class="filter active" data-filter="Todos">Todos</button>
+        <button class="filter" data-filter="Fuerza">Fuerza</button>
+        <button class="filter" data-filter="Control">Control</button>
+        <button class="filter" data-filter="Movilidad">Movilidad</button>
+      </div>
+      <div id="exerciseList" class="exercise-list"></div>
+    </section>
+
+    <section id="routines" class="page">
+      <p class="eyebrow">PLANIFICACIÓN</p><h1>Rutinas</h1>
+      <p class="muted">Plantillas de referencia para organizar el trabajo una vez que tu profesional haya confirmado qué movimientos y cargas son apropiados.</p>
+      <div class="notice"><strong>No es una prescripción clínica</strong><p>No empieces una rutina por el mero hecho de aparecer aquí. En lesiones meniscales, la tolerancia a flexión, carga y giro depende del tipo de lesión, síntomas y tratamiento.</p></div>
+      <div class="routine-card"><span class="routine-tag">BASE · ORIENTATIVA</span><h3>Fuerza y control</h3><p>Bloque para trabajar fuerza general de cadera y muslo y control de movimiento, con ejercicios previamente autorizados.</p><ul><li>Preparación y movilidad tolerada</li><li>Trabajo de fuerza seleccionado</li><li>Control y equilibrio adaptados</li><li>Registro de respuesta posterior</li></ul><button class="secondary-btn" data-page="diary">Registrar sesión</button></div>
+      <div class="routine-card"><span class="routine-tag">TENIS · FASE POSTERIOR</span><h3>Preparación en pista</h3><p>La progresión deportiva se plantea después de recuperar función y obtener autorización clínica.</p><ul><li>Desplazamientos lineales</li><li>Pasos laterales controlados</li><li>Frenadas y cambios de dirección</li><li>Golpeo y carga progresiva</li></ul></div>
+    </section>
+
+    <section id="diary" class="page">
+      <p class="eyebrow">REGISTRO PERSONAL</p><h1>Diario de rodilla</h1>
+      <p class="muted">Registra cómo te encuentras y qué actividad has realizado. La escala de dolor es subjetiva y sirve para observar tu evolución, no para establecer un diagnóstico.</p>
+      <form id="logForm" class="card form-card">
+        <label>Fecha<input id="logDate" type="date" required></label>
+        <label>Dolor (0 = nada, 10 = máximo)<output id="painValue">0/10</output><input id="pain" type="range" min="0" max="10" value="0"></label>
+        <label>Inflamación
+          <select id="swelling"><option>Ninguna</option><option>Leve</option><option>Moderada</option><option>Importante</option></select>
+        </label>
+        <label>Rigidez (0–10)<output id="stiffValue">0/10</output><input id="stiffness" type="range" min="0" max="10" value="0"></label>
+        <label>Actividad realizada
+          <select id="activity"><option>Descanso</option><option>Ejercicios de fuerza</option><option>Movilidad / control</option><option>Tenis</option><option>Caminar</option><option>Otra actividad</option></select>
+        </label>
+        <label>Duración (minutos)<input id="duration" type="number" min="0" max="600" placeholder="Ej. 25"></label>
+        <label>Respuesta después / al día siguiente<textarea id="response" rows="3" placeholder="¿Ha aumentado el dolor? ¿Has notado hinchazón o rigidez?"></textarea></label>
+        <label>Observaciones<textarea id="notes" rows="3" placeholder="Anota cualquier detalle que quieras recordar…"></textarea></label>
+        <button class="primary-btn" type="submit">Guardar registro</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+      <div class="section-heading"><div><p class="eyebrow">HISTORIAL</p><h2>Registros recientes</h2></div></div>
+      <div id="recentLogs" class="log-list"></div>
+      <button id="exportBtn" class="secondary-btn full-width">Exportar mis datos (JSON)</button>
+    </section>
+
+    <section id="progress" class="page">
+      <p class="eyebrow">SEGUIMIENTO</p><h1>Tu evolución</h1>
+      <p class="muted">Consulta tus últimos registros. Para valorar cambios, compara periodos similares y ten en cuenta la actividad realizada.</p>
+      <div class="card"><h3>Dolor registrado</h3><div id="painChart" class="chart" aria-label="Gráfico de dolor"></div><p class="chart-legend">Escala subjetiva de 0 a 10 · Últimos 14 registros</p></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Registros totales</span><strong id="totalLogs">0</strong></article>
+        <article class="stat-card"><span class="stat-label">Actividad anotada</span><strong id="totalMinutes">0</strong><small>Minutos acumulados</small></article>
+      </div>
+      <div class="notice"><strong>Interpreta con prudencia</strong><p>Una puntuación menor no demuestra por sí sola que la lesión esté recuperada. La inflamación, movilidad, fuerza, estabilidad y valoración profesional también importan.</p></div>
+    </section>
+
+    <section id="tennis" class="page">
+      <p class="eyebrow">PREPARACIÓN DEPORTIVA</p><h1>Modo tenis</h1>
+      <p class="muted">El tenis exige aceleraciones, frenadas, apoyos asimétricos y cambios de dirección. La vuelta debe construirse por etapas.</p>
+      <div class="tennis-stage"><span>01</span><div><h3>Capacidad básica</h3><p>Caminar, movilidad funcional y fuerza básica sin empeoramiento de síntomas.</p></div><b>Primero</b></div>
+      <div class="tennis-stage"><span>02</span><div><h3>Control dinámico</h3><p>Equilibrio y tareas funcionales progresivas, seleccionadas por el profesional.</p></div><b>Después</b></div>
+      <div class="tennis-stage"><span>03</span><div><h3>Desplazamientos</h3><p>Trabajo lineal y lateral, aceleración y frenada controladas.</p></div><b>Progresión</b></div>
+      <div class="tennis-stage"><span>04</span><div><h3>Vuelta a pista</h3><p>Golpeo, desplazamientos específicos y aumento gradual del tiempo e intensidad.</p></div><b>Última fase</b></div>
+      <div class="notice"><strong>Requisitos antes de volver a jugar</strong><p>No uses esta pantalla como autorización. La vuelta requiere ausencia de derrame relevante, movilidad funcional, fuerza y control suficientes, pruebas funcionales apropiadas y aprobación clínica. Bloqueo, fallo de rodilla o hinchazón importante requieren valoración.</p></div>
+    </section>
+
+    <section id="profile" class="page">
+      <p class="eyebrow">CONFIGURACIÓN</p><h1>Mi perfil</h1>
+      <div class="card form-card">
+        <label>Nombre o alias<input id="profileName" placeholder="Mi perfil"></label>
+        <label>Notas clínicas confirmadas<textarea id="clinicalNotes" rows="4" placeholder="Por ejemplo: diagnóstico, lado afectado, indicaciones del traumatólogo o fisioterapeuta. Evita incluir datos que no quieras guardar en este dispositivo."></textarea></label>
+        <button id="saveProfile" class="primary-btn">Guardar perfil</button>
+        <p id="profileMessage" class="form-message"></p>
+      </div>
+      <div class="notice"><strong>Privacidad</strong><p>Esta versión guarda la información en el almacenamiento local de este navegador. No hay cuenta ni sincronización en la nube. Si borras los datos del navegador o cambias de dispositivo, puedes perder el historial. Exporta una copia periódicamente.</p></div>
+      <button id="clearData" class="danger-btn full-width">Borrar todos mis datos</button>
+      <p class="small muted">Rodilla Activa · Versión inicial 0.1</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-page="home"><span>⌂</span>Inicio</button>
+    <button class="nav-item" data-page="exercises"><span>◎</span>Ejercicios</button>
+    <button class="nav-item" data-page="diary"><span>＋</span>Diario</button>
+    <button class="nav-item" data-page="progress"><span>↗</span>Evolución</button>
+    <button class="nav-item" data-page="tennis"><span>⌁</span>Tenis</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
